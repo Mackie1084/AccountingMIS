@@ -1,0 +1,65 @@
+﻿@model IEnumerable<AccountingMIS.Models.AccountInfo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AccountInfoCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AccountInfoName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ParentAccountId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.isActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AccountType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountInfoCode)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountInfoName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ParentAccountId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.isActive)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AccountType.AccountTypeId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AccountInfoId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AccountInfoId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AccountInfoId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
